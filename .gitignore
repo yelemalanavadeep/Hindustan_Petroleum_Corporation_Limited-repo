@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+node_modules
+dist
+*.sql.gz
+*.dump
+
+data/
+*.sqlite*
+
+tests/ui/.dist
+tests/ui/overview/.dist
+tests/ui/approval/.dist
+tests/ui/approval/auth-shim.ts
+
+supabase/.temp/

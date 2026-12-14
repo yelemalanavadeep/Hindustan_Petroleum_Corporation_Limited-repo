@@ -1,0 +1,56 @@
+{
+ "name": "bharath-petroleum",
+ "private": true,
+ "version": "1.0.0",
+ "type": "module",
+ "scripts": {
+  "dev": "vite",
+  "build": "vite build",
+  "preview": "vite preview",
+  "typecheck": "tsc --noEmit",
+  "test": "node --no-warnings --test tests/money.test.mjs tests/part2.test.mjs tests/txedit.test.mjs tests/attendance.test.mjs tests/mobileperf.test.mjs tests/dailysummary.test.mjs tests/shiftgate.test.mjs tests/theme.test.mjs tests/analytics.test.mjs tests/erase.test.mjs tests/login-requests.test.mjs tests/perf.test.mjs tests/content.test.mjs tests/sitecontent.test.mjs tests/account-mgmt.test.mjs tests/overview.test.mjs tests/approval-center.test.mjs tests/system-health.test.mjs tests/sessions.test.mjs",
+  "test:legacy": "node --no-warnings --test legacy/tests/auth.test.mjs legacy/tests/accounts.test.mjs legacy/tests/reset-all.test.mjs legacy/tests/rates.test.mjs",
+  "functions:deploy": "supabase functions deploy --no-verify-jwt",
+  "db:push": "supabase db push",
+  "test:e2e": "node --no-warnings --test tests/integration/e2e.test.mjs",
+  "export:accounts": "node scripts/export-sqlite-accounts.mjs",
+  "test:ui": "node --no-warnings --test tests/ui/run.mjs",
+  "test:ui:approval": "node tests/ui/approval/build.mjs && python3 tests/ui/approval/run.py",
+  "test:ui:overview": "node tests/ui/overview/build.mjs && python3 tests/ui/overview/run.py",
+  "test:backup": "node tests/sql/backup.pglite.mjs",
+  "test:ui:backup": "node tests/ui/backup/run.mjs",
+  "test:sessions": "node tests/sql/sessions.pglite.mjs",
+  "test:ui:sessions": "node tests/ui/sessions/run.mjs",
+  "test:health": "node tests/sql/health.pglite.mjs",
+  "test:ui:health": "node tests/ui/health/run.mjs",
+  "test:sql:overview": "node tests/sql/overview.pglite.mjs",
+  "test:sql": "psql \"$STAGING_DB_URL\" -v ON_ERROR_STOP=1 -f supabase/tests/account_mgmt_checks.sql"
+ },
+ "dependencies": {
+  "react": "18.3.1",
+  "react-dom": "18.3.1",
+  "react-router-dom": "6.28.0",
+  "recharts": "2.13.3",
+  "lucide-react": "0.460.0",
+  "xlsx": "0.18.5",
+  "jspdf": "2.5.2",
+  "jspdf-autotable": "3.8.4",
+  "@supabase/supabase-js": "2.45.4"
+ },
+ "devDependencies": {
+  "vite": "5.4.11",
+  "@vitejs/plugin-react": "4.3.4",
+  "typescript": "5.6.3",
+  "tailwindcss": "3.4.15",
+  "postcss": "8.4.49",
+  "autoprefixer": "10.4.20",
+  "@types/react": "18.3.12",
+  "@types/react-dom": "18.3.1"
+ },
+ "engines": {
+  "node": ">=22.13"
+ },
+ "overrides": {
+  "rollup": "npm:@rollup/wasm-node@4.24.0"
+ }
+}

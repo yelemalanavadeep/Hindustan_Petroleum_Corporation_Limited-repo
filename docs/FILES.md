@@ -1,0 +1,63 @@
+# File inventory (Parts 2 and 3 versus the supplied ZIP)
+## Modified
+- ./.env.example
+- ./README.md
+- ./package.json
+- ./src/App.tsx
+- ./src/auth.js
+- ./src/db.ts
+- ./src/main.tsx
+- ./src/pages.tsx
+- ./src/pages2.tsx
+- ./src/pages3.tsx
+- ./src/pages4.tsx
+- ./vite.config.ts
+## Newly created
+- ./docs/PART2.md
+- ./scripts/export-sqlite-accounts.mjs
+- ./src/admin.tsx
+- ./src/api.ts
+- ./src/migrate.tsx
+- ./src/vite-env.d.ts
+- ./supabase/config.toml
+- ./supabase/functions/_shared/core.ts
+- ./supabase/functions/admin-accounts/index.ts
+- ./supabase/functions/admin-import-accounts/index.ts
+- ./supabase/functions/admin-mfa/index.ts
+- ./supabase/functions/admin-permissions/index.ts
+- ./supabase/functions/admin-recovery/index.ts
+- ./supabase/functions/audit-log/index.ts
+- ./supabase/functions/auth-credential/index.ts
+- ./supabase/functions/auth-login/index.ts
+- ./supabase/functions/auth-session/index.ts
+- ./supabase/functions/bootstrap-admin/index.ts
+- ./supabase/functions/business-ops/index.ts
+- ./supabase/functions/fuel-rates/index.ts
+- ./supabase/functions/import-data/index.ts
+- ./supabase/functions/transactions/index.ts
+- ./supabase/migrations/0004_backend_core.sql
+- ./supabase/migrations/0005_backend_functions.sql
+- ./supabase/migrations/0006_seed_reference.sql
+- ./supabase/migrations/0007_import_and_monitoring.sql
+- ./tests/integration/e2e.test.mjs
+- ./tests/part2.test.mjs
+- ./vercel.json
+## Moved to legacy/ (deprecated, not used in production)
+- legacy/server/* : old Node + SQLite auth server (replaced by Supabase Auth + Edge Functions)
+- legacy/scripts/* : old service-role provisioning CLIs (replaced by Admin Dashboard + one-time bootstrap)
+- legacy/tests/* : tests of the old server/browser database
+- removed from original location: ./scripts/provision-test-accounts.mjs
+- removed from original location: ./scripts/supabase-admin.mjs
+- removed from original location: ./server/auth.mjs
+- removed from original location: ./server/cli.mjs
+- removed from original location: ./server/index.mjs
+- removed from original location: ./tests/accounts.test.mjs
+- removed from original location: ./tests/auth.test.mjs
+- removed from original location: ./tests/e2e-process.test.mjs
+- removed from original location: ./tests/fresh.test.mjs
+- removed from original location: ./tests/part1-audit.test.mjs
+- removed from original location: ./tests/provision.test.mjs
+- removed from original location: ./tests/rates.test.mjs
+- removed from original location: ./tests/reset-all.test.mjs
+- removed from original location: ./tests/roster.test.mjs
+- removed from original location: ./tests/supabase-admin.test.mjs

@@ -1,0 +1,5 @@
+# Shift gate: no new transactions after clock-out
+**Rule (enforced in the database, `0012_shift_gate.sql`):** an employee whose latest real attendance entry is clocked out cannot create transactions (`bp_create_transaction` raises *"Your shift has ended. New transactions are disabled. You can still edit existing transactions."*). Only a new clock-in re-opens entry (a manager cancelling an accidental clock-out also re-opens it). Editing (`bp_edit_transaction`, permission `tx.edit_own`) is untouched, so same-day corrections still work. Owner/Manager (anyone with `tx.edit_all`) are never gated. Other employees are unaffected (rule is per `employee_id`). No rows, audit logs or attendance records are changed.
+**UI:** nav item and dashboard button hidden after clock-out, the message is shown, `/new` shows the message instead of the form.
+**Deploy:** run `0012_shift_gate.sql` in the Supabase SQL editor, then deploy the frontend. No Edge Function change needed (the existing `transactions` function passes the message through).
+**Test:** `npm test` (static), `supabase/tests/shift_gate_checks.sql` on STAGING (rolled back).

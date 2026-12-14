@@ -1,0 +1,51 @@
+# Supabase local/CLI config. Functions verify the caller themselves (supports the new publishable/secret key model, whose keys are not legacy JWTs).
+project_id = "bharath-petroleum"
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173", "https://YOUR-APP.vercel.app"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+enable_signup = false
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+[functions.auth-login]
+verify_jwt = false
+[functions.auth-session]
+verify_jwt = false
+[functions.auth-credential]
+verify_jwt = false
+[functions.admin-accounts]
+verify_jwt = false
+[functions.admin-permissions]
+verify_jwt = false
+[functions.admin-recovery]
+verify_jwt = false
+[functions.admin-mfa]
+verify_jwt = false
+[functions.audit-log]
+verify_jwt = false
+[functions.fuel-rates]
+verify_jwt = false
+[functions.transactions]
+verify_jwt = false
+[functions.business-ops]
+verify_jwt = false
+[functions.bootstrap-admin]
+verify_jwt = false
+[functions.import-data]
+verify_jwt = false
+[functions.admin-import-accounts]
+verify_jwt = false
+[functions.transaction-edit]
+verify_jwt = false
+[functions.daily-summary]
+verify_jwt = false
+[functions.data-erase]
+verify_jwt = false
+[functions.site-content]
+verify_jwt = false
+[functions.data-backup]
+verify_jwt = false
+[functions.system-health]
+verify_jwt = false
